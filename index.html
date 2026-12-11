@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingenieursbüro Tausendsassa - Sicherheit GANZ GROSS!!!</title>
+<style>
+  @keyframes bgmove { 0%{background-position:0 0} 100%{background-position:200px 200px} }
+  @keyframes rainbow { 0%{color:#f00} 17%{color:#ff0} 33%{color:#0f0} 50%{color:#0ff} 67%{color:#00f} 83%{color:#f0f} 100%{color:#f00} }
+  @keyframes blink { 50%{opacity:0} }
+  @keyframes wobble { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+  @keyframes scroll { 0%{transform:translateX(100%)} 100%{transform:translateX(-100%)} }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+  @keyframes spin { to{transform:rotate(360deg)} }
+
+  body {
+    margin:0; padding:10px;
+    background: repeating-linear-gradient(45deg,#ff00cc 0 20px,#00ffea 20px 40px,#fff200 40px 60px,#7CFC00 60px 80px);
+    background-size:200px 200px;
+    animation: bgmove 6s linear infinite;
+    font-family:"Comic Sans MS","Comic Sans",cursive;
+    color:#000;
+  }
+  .wrap { max-width:900px; margin:0 auto; background:#ff9900; border:12px ridge #ff0000; padding:10px; box-shadow:0 0 0 6px #00f, 0 0 0 12px #0f0, 0 0 0 18px #f0f; }
+  .ticker { background:#000; color:#0f0; font-family:"Courier New",monospace; font-weight:bold; overflow:hidden; white-space:nowrap; border:3px dashed #ff0; padding:4px 0; }
+  .ticker span { display:inline-block; animation:scroll 14s linear infinite; }
+
+  .wordart {
+    font-family:Impact,"Arial Black",sans-serif;
+    font-size:clamp(34px,9vw,68px);
+    text-align:center; margin:12px 0; line-height:1;
+    background:linear-gradient(180deg,#ff0 0%,#f00 50%,#800080 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    -webkit-text-stroke:2px #000;
+    filter:drop-shadow(4px 4px 0 #00f) drop-shadow(8px 8px 0 #0ff);
+    transform:skew(-8deg) rotate(-2deg);
+  }
+  .wordart2 {
+    font-family:"Brush Script MT","Lucida Handwriting",cursive;
+    font-size:clamp(28px,7vw,48px); text-align:center; margin:6px 0;
+    color:#fff; text-shadow:3px 3px 0 #f0f,6px 6px 0 #00f,-3px -3px 0 #0f0;
+    animation:wobble 1.2s ease-in-out infinite;
+  }
+  h2 { font-family:"Papyrus","Trebuchet MS",fantasy; background:#00f; color:#ff0; padding:6px; margin:14px 0 8px; text-align:center; border:4px double #fff; text-transform:uppercase; letter-spacing:3px; }
+  .rb { animation:rainbow 1.5s linear infinite; font-weight:bold; }
+  .blink { animation:blink 0.9s steps(1) infinite; }
+  .hdr { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .gear { font-size:60px; display:inline-block; animation:spin 3s linear infinite; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .box { flex:1 1 250px; padding:10px; border:5px outset; }
+  .b1 { background:#00ffff; border-color:#f0f; font-family:"Times New Roman",serif; font-size:18px; }
+  .b2 { background:#ffff00; border-color:#00f; font-family:"Courier New",monospace; }
+  .b3 { background:#ff66cc; border-color:#0f0; font-family:"Trebuchet MS",sans-serif; }
+  .b4 { background:#90ee90; border-color:#f00; font-family:Georgia,serif; font-style:italic; }
+  ul { margin:6px 0; padding-left:22px; }
+  li { margin:4px 0; }
+  marquee { background:#f00; color:#ff0; font-weight:bold; font-size:20px; border:3px solid #000; }
+  .construction { text-align:center; background:repeating-linear-gradient(45deg,#000 0 14px,#ff0 14px 28px); padding:10px; margin:10px 0; }
+  .construction span { background:#000; color:#ff0; padding:4px 10px; font-family:Impact,sans-serif; font-size:24px; }
+
+  form { background:#ffffff; border:6px groove #ff00ff; padding:14px; margin-top:8px; }
+  label { display:block; margin:10px 0 3px; font-weight:bold; font-size:17px; }
+  .f1 { font-family:Impact,sans-serif; color:#f00; }
+  .f2 { font-family:"Courier New",monospace; color:#00f; }
+  .f3 { font-family:"Brush Script MT",cursive; color:#f0f; font-size:22px; }
+  .f4 { font-family:"Times New Roman",serif; color:#080; }
+  input[type=text], input[type=date], input[type=tel], select, textarea {
+    width:100%; box-sizing:border-box; padding:7px; font-size:16px;
+    border:3px dashed #f00; background:#ffffcc; font-family:inherit;
+  }
+  .check { font-weight:normal; display:flex; gap:8px; align-items:flex-start; font-size:15px; }
+  .check input { margin-top:5px; }
+  button.big {
+    display:block; width:100%; margin-top:16px; padding:14px;
+    font-family:Impact,sans-serif; font-size:26px; letter-spacing:2px;
+    background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#f0f,#f00);
+    border:6px outset #fff; cursor:pointer; animation:pulse 1s ease-in-out infinite;
+  }
+  button.big:active { border-style:inset; }
+
+  #result { display:none; margin-top:12px; background:#000; color:#0f0; border:6px double #ff0; padding:16px; font-family:"Courier New",monospace; }
+  #result h3 { color:#ff0; font-family:Impact,sans-serif; font-size:28px; margin:0 0 8px; text-align:center; }
+  #result .stamp { display:inline-block; border:5px solid #f00; color:#f00; padding:4px 12px; font-family:Impact,sans-serif; font-size:30px; transform:rotate(-8deg); margin:10px 0; }
+  #reveal { display:none; margin-top:14px; background:#fff; color:#c00; text-align:center; padding:16px; border:8px solid #0a0; font-family:"Comic Sans MS",cursive; }
+  #reveal h3 { font-size:30px; margin:0 0 6px; }
+  .counter { text-align:center; margin-top:14px; font-family:"Courier New",monospace; }
+  .counter b { background:#000; color:#0f0; padding:3px 8px; letter-spacing:4px; border:3px inset #888; }
+  .small { font-size:11px; font-family:Arial,sans-serif; text-align:center; margin-top:10px; }
+  a { color:#00f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="ticker"><span>*** WILLKOMMEN *** SICHERHEIT IST UNSER MITTELNAME *** ES IST NOCH NIE WAS PASSIERT (SEIT GESTERN) *** JETZT NEU: ROUTINESICHERHEITSÜBERPRÜFUNG ZUM WEIHNACHTSPREIS *** </span></div>
+
+  <div class="hdr">
+    <span class="gear">👍👍👍👍👍</span>
+    <div>
+      <div class="wordart">INGENIEURSBÜRO</div>
+      <div class="wordart2">Niklas „Tausendsassa“ Schweitzer</div>
+    </div>
+    <span class="gear" style="animation-direction:reverse">👍👍👍👍👍</span>
+  </div>
+
+  <marquee scrollamount="9">👍👍👍👍👍 Frohe Weihnachten! 👍👍👍👍👍 Jetzt Routinesicherheitsüberprüfung buchen! 👍👍👍👍👍 Nur solange der Vorrat an Sicherheit reicht! 👍👍👍👍👍</marquee>
+
+  <div style="text-align:center;font-size:34px;word-break:break-all;">👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍👍</div>
+  <div class="construction"><span class="blink">👍👍👍👍👍 DIESE SEITE IST IMMER IM AUFBAU 👍👍👍👍👍</span></div>
+
+  <h2>Über uns</h2>
+  <div class="row">
+    <div class="box b1">
+      <p><b>Tausendsassa</b> heißt: kann alles, macht alles, wackelt nur manchmal. Unser Büro besteht aus <span class="rb">einem Mann</span>, einem Zollstock und sehr viel Selbstvertrauen.</p>
+    </div>
+    <div class="box b2">
+      <p>Seit <b>über 0 Jahren</b> prüfen wir alles, was irgendwie technisch aussieht. Haben wir noch nie falsch gemacht (noch nie bemerkt).</p>
+    </div>
+  </div>
+
+  <h2>Unsere Leistungen</h2>
+  <div class="row">
+    <div class="box b3">
+      <b>👍👍👍👍👍 Routinesicherheitsüberprüfung</b>
+      <ul>
+        <li>Wir klopfen an Dinge</li>
+        <li>Wir wackeln an Dingen</li>
+        <li>Wir sagen "Hm." und nicken ernst</li>
+        <li>Prüfsiegel (selbst gebastelt)</li>
+      </ul>
+    </div>
+    <div class="box b4">
+      <b>👍👍👍👍👍 Zusatzleistungen</b>
+      <ul>
+        <li>Anstarren mit Warnweste</li>
+        <li>Prüfbericht in Comic Sans</li>
+        <li>Tief einatmen vor schlechten Nachrichten</li>
+        <li>"Das haben wir früher anders gemacht"</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Kundenstimmen</h2>
+  <div class="row">
+    <div class="box b2">„Nach der Überprüfung stand alles noch. Fast alles.“<br><i>- Zufriedener Kunde (Name der Redaktion bekannt)</i></div>
+    <div class="box b1">„Er hat die Sicherung geprüft und danach war das Licht aus. Sicher ist sicher!“<br><i>- Frau K., Nachbarin</i></div>
+  </div>
+
+  <h2>👍👍👍👍👍 Jetzt Termin buchen 👍👍👍👍👍</h2>
+  <form id="bookform">
+    <label class="f1">Ihr Name:</label>
+    <input type="text" id="name" required placeholder="z. B. Max Mustermann">
+
+    <label class="f2">Telefonnummer (wir rufen NICHT an, versprochen):</label>
+    <input type="tel" placeholder="0123 / 456789">
+
+    <label class="f3">Was soll überprüft werden?</label>
+    <select id="what">
+      <option>Alles</option>
+      <option>Das Auto</option>
+      <option>Den Weihnachtsbaum (Standfestigkeit)</option>
+      <option>Die Lichterkette (brennt es?)</option>
+      <option>Die Küche</option>
+      <option>Mich persönlich</option>
+      <option>Weiß ich nicht, mach du, Tausendsassa</option>
+    </select>
+
+    <label class="f4">Wunschtermin:</label>
+    <input type="date" id="date" required>
+
+    <label class="f1">Dringlichkeit:</label>
+    <select id="urgency">
+      <option>Routine (wie der Name schon sagt)</option>
+      <option>Sehr routiniert</option>
+      <option>Hochroutiniert, Stufe Weihnachten</option>
+    </select>
+
+    <label class="f2">Besondere Wünsche:</label>
+    <textarea rows="3" placeholder="Bitte nichts kaputt machen"></textarea>
+
+    <label class="check"><input type="checkbox" required> Ich bin damit einverstanden, dass Niklas bei der Überprüfung ernst nickt.</label>
+    <label class="check"><input type="checkbox" required> Ich habe verstanden, dass "Sicherheit" nicht rechtlich definiert ist.</label>
+
+    <button class="big" type="submit">👍👍👍👍👍 JETZT VERBINDLICH BUCHEN 👍👍👍👍👍</button>
+  </form>
+
+  <div id="result">
+    <h3>*** PRÜFBERICHT ***</h3>
+    <p>Kunde: <span id="rName"></span><br>
+       Prüfobjekt: <span id="rWhat"></span><br>
+       Termin: <span id="rDate"></span><br>
+       Stufe: <span id="rUrg"></span></p>
+    <p>Ergebnis der Vorabprüfung:</p>
+    <div class="stamp">BESTANDEN*</div>
+    <p>*mit leichten Mängeln, mittleren Mängeln und einem gewissen Gesamteindruck.</p>
+    <p>Niklas „Tausendsassa“ Schweitzer wird zum Termin <span class="blink">UNANGEKÜNDIGT</span> erscheinen und Hm. sagen.</p>
+    <p style="text-align:center"><button type="button" id="revealBtn" style="font-size:18px;padding:8px 14px;cursor:pointer;font-family:'Comic Sans MS',cursive;">👍👍👍👍👍 Bericht abschließen 👍👍👍👍👍</button></p>
+  </div>
+
+  <div id="reveal">
+    <h3>👍👍👍👍👍 Überraschung! 👍👍👍👍👍</h3>
+    <p style="font-size:20px">Es gibt keine Routinesicherheitsüberprüfung.<br>Das hier war dein Weihnachtsscherz.</p>
+    <p class="rb" style="font-size:26px">Frohe Weihnachten! 👍👍👍👍👍</p>
+  </div>
+
+  <div class="counter">Du bist Besucher Nr. <b>000042</b></div>
+  <div class="small">© 1998-2026 Ingenieursbüro Tausendsassa (gibt es nicht wirklich). Alle Rechte vorbehalten, Haftung ausgeschlossen, Prüfsiegel ohne Gewähr. Dies ist eine Scherzseite.</div>
+
+</div>
+
+<script>
+  var d = new Date(); d.setDate(d.getDate() + 3);
+  document.getElementById('date').value = d.toISOString().slice(0,10);
+
+  document.getElementById('bookform').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('rName').textContent = document.getElementById('name').value;
+    document.getElementById('rWhat').textContent = document.getElementById('what').value;
+    var dv = document.getElementById('date').value.split('-');
+    document.getElementById('rDate').textContent = dv[2] + '.' + dv[1] + '.' + dv[0];
+    document.getElementById('rUrg').textContent = document.getElementById('urgency').value;
+    var r = document.getElementById('result');
+    r.style.display = 'block';
+    r.scrollIntoView({behavior:'smooth'});
+  });
+
+  document.getElementById('revealBtn').addEventListener('click', function(){
+    var v = document.getElementById('reveal');
+    v.style.display = 'block';
+    v.scrollIntoView({behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
